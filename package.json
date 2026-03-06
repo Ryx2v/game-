@@ -1,17 +1,6 @@
 {
-  "name": "neon_drift",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
   "devDependencies": {
     "@types/gsap": "^1.20.2",
-    "@types/howler": "^2.2.12",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
-    "vite": "^4.5.14"
+    "@types/howler": "^2.2.12"
   }
 }
