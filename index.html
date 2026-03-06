@@ -11,7 +11,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
+        min-height: 100vh;
         background: #000;
         font-family: "Orbitron", sans-serif;
         color: white;
@@ -25,13 +25,37 @@
         position: absolute;
         font-size: 24px;
         color: #9e7fff;
+        text-align: center;
+        width: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .error {
+        position: absolute;
+        font-size: 18px;
+        color: #ef4444;
+        text-align: center;
+        width: 100%;
+        top: 60%;
+        transform: translateY(-50%);
       }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="game"></div>
-    <div class="loading">Loading...</div>
+    <div class="loading" id="loading">Loading Neon Drift...</div>
+    <div class="error" id="error"></div>
     <script type="module" src="/src/main.ts"></script>
+    <script>
+      // Show error if game fails to load
+      window.addEventListener('error', (e) => {
+        document.getElementById('error').textContent = 'Error: ' + e.message;
+      });
+      setTimeout(() => {
+        const loading = document.getElementById('loading');
+        if (loading) loading.textContent = 'Click anywhere to start';
+      }, 3000);
+    </script>
   </body>
 </html>
