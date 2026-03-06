@@ -16,6 +16,7 @@
         font-family: "Orbitron", sans-serif;
         color: white;
         overflow: hidden;
+        cursor: pointer;
       }
       #game {
         border: 2px solid #9e7fff;
@@ -29,6 +30,7 @@
         width: 100%;
         top: 50%;
         transform: translateY(-50%);
+        pointer-events: none;
       }
       .error {
         position: absolute;
@@ -38,6 +40,22 @@
         width: 100%;
         top: 60%;
         transform: translateY(-50%);
+        pointer-events: none;
+      }
+      .click-instruction {
+        position: absolute;
+        font-size: 16px;
+        color: #a3a3a3;
+        text-align: center;
+        width: 100%;
+        bottom: 20%;
+        pointer-events: none;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { opacity: 0.5; }
+        50% { opacity: 1; }
+        100% { opacity: 0.5; }
       }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
@@ -46,16 +64,33 @@
     <div id="game"></div>
     <div class="loading" id="loading">Loading Neon Drift...</div>
     <div class="error" id="error"></div>
-    <script type="module" src="/src/main.ts"></script>
-    <script>
+    <div class="click-instruction" id="clickInstruction">Click anywhere to start</div>
+    <script type="module">
+      // Global game started flag
+      let gameStarted = false;
+
       // Show error if game fails to load
       window.addEventListener('error', (e) => {
         document.getElementById('error').textContent = 'Error: ' + e.message;
       });
+
+      // Click anywhere to start functionality
+      document.body.addEventListener('click', () => {
+        if (!gameStarted) {
+          gameStarted = true;
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('clickInstruction').style.display = 'none';
+          // Dispatch custom event that main.ts can listen for
+          window.dispatchEvent(new Event('startGame'));
+        }
+      });
+
+      // Set timeout to show click instruction
       setTimeout(() => {
         const loading = document.getElementById('loading');
-        if (loading) loading.textContent = 'Click anywhere to start';
+        if (loading) loading.textContent = 'Game loaded!';
       }, 3000);
     </script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
